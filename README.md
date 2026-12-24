@@ -12,6 +12,8 @@ A sibling of [skytreeone](https://github.com/TechyBen/tbsky) (a forest behind Bl
 
 ![IR vision at the vent field: a black smoker white-hot, its plume rising](docs/vents-ir.png)
 
+**[Try it in your browser](https://techyben.github.io/deepskyone/)**: the dive on its own, with made-up demo posts (they say so). Nothing to install and no sign-in; it keeps its log in that page's own storage. Click to go over the side, S to go down.
+
 ## Install (unpacked)
 
 In Chrome or Edge, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `ext` folder. Open bsky.app. There's no build step.
@@ -130,8 +132,10 @@ python tools/serve.py
 
 Then open `http://localhost:8203/deep/index.html?demo=1&dive=1` for made-up demo posts (they say so, and use their own storage), or `?posts=1&me=<handle>&dive=1` for someone's real follows. More options: `site=<id>`, `sky=<id>`, `depth=<m>`, `light=<id>`, `find=<species id>`. `window.deepsky` in the console has the parts; `deepsky.show('vampire', 6)` puts an animal in front of you, and `deepsky.step(10)` runs the world on ten seconds at once.
 
+The web preview is the same page built by `python tools/build_example.py` into `dist/example/` with the demo settings baked in; `.github/workflows/pages.yml` builds and publishes it to GitHub Pages on every push to `main`.
+
 To try the content script on bsky.app itself, inject `content.css`, then `settings.js` and `content.js` evaluated together, with `window.DEEPSKY_TEST_BASE = 'http://localhost:8203/deep/index.html'` set first; `window.__deepskyTest.setDive(true)` dives.
 
 ## Licences
 
-three.js (MIT, `licenses/`). The PS1 look follows playtreeone's kit; the underwater lighting ideas come from Eternal Plight.
+three.js (MIT, `licenses/`).
