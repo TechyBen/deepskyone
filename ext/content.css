@@ -1,0 +1,123 @@
+/* Everything is scoped to html.deepsky-on so switching off restores Bluesky.
+   The page keeps Bluesky's own colour underneath, so it shows (never white)
+   until the sea has loaded. */
+html.deepsky-on {
+  background: var(--deepsky-bg, transparent) !important;
+}
+
+html.deepsky-on body,
+html.deepsky-on #root {
+  background: transparent !important;
+}
+
+#deepsky-frame,
+#deepsky-veil,
+#deepsky-glass {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Hidden until it's ready, then a slow, dim fade in. */
+#deepsky-frame {
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  transition: opacity 3s ease-in;
+}
+
+html.deepsky-ready #deepsky-frame {
+  opacity: 1;
+}
+
+#deepsky-veil {
+  left: 0;
+  right: 0;
+}
+
+#deepsky-glass {
+  left: calc(50% - 300px);
+  width: 600px;
+}
+
+/* Sticky and fixed bars (tab bar, bottom bar) stay frosted. More specific
+   than the page-colour rule that content.js writes. */
+html.deepsky-on #root [data-deepsky-bar][style] {
+  background-color: var(--deepsky-bar) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* The side columns (nav, search, trending) sit straight on the sea: give
+   all text a soft halo in the page colour so it stays readable. Inside the
+   feed panel the halo matches the panel and doesn't show. */
+html.deepsky-on #root {
+  text-shadow: 0 0 2px var(--deepsky-bg), 0 0 6px var(--deepsky-bg);
+}
+
+html.deepsky-on #root svg {
+  filter: drop-shadow(0 0 2px var(--deepsky-bg));
+}
+
+/* Dive mode: Bluesky fades out and the sea takes the mouse and keyboard. */
+html.deepsky-on #root,
+#deepsky-veil,
+#deepsky-glass {
+  transition: opacity 0.8s ease;
+}
+
+/* Opening a animal's post: Bluesky stays hidden until the post is on the page,
+   then fades in (the transition above). */
+html.deepsky-opening #root {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: none;
+}
+
+html.deepsky-dive #root {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.deepsky-dive #deepsky-veil,
+html.deepsky-dive #deepsky-glass {
+  opacity: 0;
+}
+
+html.deepsky-dive #deepsky-frame {
+  z-index: 2147483647;
+  pointer-events: auto;
+}
+
+/* The sphere button: bottom right, above the sea too, so it also leads back. */
+#deepsky-dive-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--deepsky-bg) 60%, #888);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--deepsky-bg) 75%, transparent);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+#deepsky-dive-btn:hover,
+#deepsky-dive-btn:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+html.deepsky-dive #deepsky-dive-btn {
+  opacity: 1;
+}

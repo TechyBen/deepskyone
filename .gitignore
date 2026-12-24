@@ -1,0 +1,4 @@
+local/
+*.local.md
+__pycache__/
+dist/

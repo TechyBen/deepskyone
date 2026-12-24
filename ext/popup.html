@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>deepskyone</title>
+<style>
+  :root { color-scheme: light dark; --bg: #eef4f8; --fg: #142028; --dim: #5d6c76; --accent: #1f6fa8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #08131d; --fg: #dcebf4; --dim: #7f95a4; --accent: #5ec4ff; } }
+  body { margin: 0; width: 260px; padding: 14px 16px 12px; background: var(--bg); color: var(--fg);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { margin: 0 0 10px; font-size: 14px; font-weight: 650; letter-spacing: .02em; }
+  label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; margin: 10px 0; }
+  label.check { grid-template-columns: auto 1fr; }
+  input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 0; }
+  input[type="checkbox"] { accent-color: var(--accent); margin: 0; }
+  output { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .note { color: var(--dim); font-size: 11px; margin: -6px 0 8px 22px; }
+  input[type="text"] { grid-column: 1 / -1; width: 100%; box-sizing: border-box; padding: 5px 8px; border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); background: transparent; color: inherit; font: inherit; }
+  button { width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: var(--accent); color: var(--bg);
+    font: inherit; font-weight: 650; cursor: pointer; }
+  button.quiet { background: transparent; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); margin-top: 6px; }
+  button:hover { filter: brightness(1.08); }
+  kbd { font: 11px ui-monospace, Consolas, monospace; padding: 0 4px; border: 1px solid color-mix(in srgb, var(--dim) 50%, transparent); border-radius: 4px; }
+  hr { border: 0; border-top: 1px solid color-mix(in srgb, var(--dim) 30%, transparent); margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>deepskyone</h1>
+<label class="check"><input type="checkbox" id="enabled"> Sea behind Bluesky</label>
+<hr>
+<button id="dive">Dive among the posts</button>
+<div class="note" style="margin: 6px 0 0; text-align: center;" id="dive-note">or the sphere button on bsky.app · <kbd>Esc</kbd> to return</div>
+<button id="example" class="quiet">Example dive (demo posts, own tab)</button>
+<label class="check"><input type="checkbox" id="posts"> Posts as glowing animals</label>
+<div class="note">Posts from people you follow swim up in the colour of their profile picture. Click one to read it; <kbd>Enter</kbd> opens the thread.</div>
+<label>Whose follows<input type="text" id="handle" placeholder="the account signed in to bsky.app" spellcheck="false"></label>
+<hr>
+<label class="check"><input type="checkbox" id="sound"> Sound while diving</label>
+<label>Volume <output for="vol"></output><input type="range" id="vol" min="0" max="100" step="5"></label>
+<label>Music <output for="music"></output><input type="range" id="music" min="0" max="100" step="5"></label>
+<hr>
+<label>Feed panel <output for="glass"></output><input type="range" id="glass" min="0" max="100" step="5"></label>
+<label>Blur <output for="blur"></output><input type="range" id="blur" min="0" max="20" step="1"></label>
+<hr>
+<label>Pixel height <output for="px"></output><input type="range" id="px" min="120" max="480" step="20"></label>
+<label>Frame cap <output for="fps"></output><input type="range" id="fps" min="10" max="60" step="5"></label>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
