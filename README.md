@@ -4,6 +4,14 @@ A browser extension for [Bluesky](https://bsky.app): a PS1-style deep-sea dive b
 
 A sibling of [skytreeone](https://github.com/TechyBen/tbsky) (a forest behind Bluesky where posts are birds), [fightskyone](https://github.com/TechyBen/fightskyone) (a sky with jets) and [cathodeskyone](https://github.com/TechyBen/cathodeskyone), from a long way down.
 
+![Over the side: the A-frame swings the sphere out over the stern](docs/launch.png)
+
+![The sunlit shallows from outside the sphere, a turtle and a sunfish](docs/sunlit.png)
+
+![Red light at 850 m: jellies and an octopus that never see it, an anglerfish's lure](docs/red-light.png)
+
+![IR vision at the vent field: a black smoker white-hot, its plume rising](docs/vents-ir.png)
+
 ## Install (unpacked)
 
 In Chrome or Edge, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `ext` folder. Open bsky.app. There's no build step.
